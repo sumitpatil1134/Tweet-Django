@@ -1,0 +1,20 @@
+{% extends "layouts.html" %}
+{% block title %}Home{% endblock %}
+
+
+{% block content %}
+    <h1 class="text-center">Well come to the home page</h1>
+    <p class="text-center">This is a simple home page for the Django app.</p>
+    <h2>{% if form.instance.pk %}
+        Edit Tweet
+    {% else %}
+        Create Tweet
+    {% endif %}
+    </h2>
+    <form method="post" enctype="multipart/form-data" class="form">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="btn btn-warning">submit</button>
+        <a href="{% url 'tweet_list' %}" class="btn btn-danger">back</a>
+    </form>
+{% endblock %}
